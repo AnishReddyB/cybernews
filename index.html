@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="theme-color" content="#05060b" />
+  <meta name="description" content="CyberNews — Real-time threat intelligence, CVEs, breach reports, and threat analysis for security professionals." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CyberNews" />
+  <title>CyberNews — Threat Intelligence Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2305060b' width='192' height='192'/><circle cx='96' cy='96' r='60' fill='%2300e0ff'/></svg>">
+</head>
+<body>
+  <div class="animated-bg" aria-hidden="true"></div>
+  <script src="assets/js/bg.js" defer></script>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="logo-dot"></span>CyberNews</a>
+      <button id="mobileNavToggle" class="icon-btn mobile-nav" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav">
+        <a href="threat-feed.html">Threat Feed</a>
+        <a href="cve.html">CVE</a>
+        <a href="reports.html">Reports</a>
+        <a href="about.html">Benefits</a>
+      </nav>
+      <div class="actions">
+        <button id="toggleTheme" class="icon-btn" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-inner">
+          <h1 class="glitch flicker">CyberNews — Real-time Threat Intelligence</h1>
+          <p class="subtitle">Breaking updates, CVEs, breach reports, and threat analysis for students and professionals.</p>
+          <div class="hero-cta">
+            <a href="threat-feed.html" class="btn neon">Explore Threat Feed</a>
+            <a href="cve.html" class="btn ghost">Search CVEs</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker-wrap">
+        <div class="ticker-label">Breaking</div>
+        <div class="ticker" id="breakingTicker">
+          <!-- Filled dynamically by news.js -->
+          <div class="ticker-item">Loading latest cyber headlines...</div>
+        </div>
+      </section>
+
+      <section class="news-layout container">
+        <!-- Left sidebar with news posts -->
+        <aside class="news-sidebar left-sidebar">
+          <h2>Latest News</h2>
+          <div id="leftNewsFeed" class="news-feed"></div>
+        </aside>
+
+        <!-- Center column -->
+        <main class="center-content">
+          <div class="card panel">
+            <h2>Trending Threats</h2>
+            <div id="trendingList" class="list"></div>
+            <div style="margin-top:12px"><button id="moreNewsBtn" class="btn ghost">More News</button></div>
+          </div>
+
+          <div class="card panel">
+            <h2>Latest Data Breaches</h2>
+            <div id="breachesList" class="grid"></div>
+          </div>
+
+          <div class="card panel full-width">
+            <h2>Severity Overview</h2>
+            <div class="severity-row">
+              <div class="sev-card neon-border">
+                <div class="sev">High</div>
+                <div class="num" id="highCount">—</div>
+              </div>
+              <div class="sev-card neon-border">
+                <div class="sev">Medium</div>
+                <div class="num" id="medCount">—</div>
+              </div>
+              <div class="sev-card neon-border">
+                <div class="sev">Low</div>
+                <div class="num" id="lowCount">—</div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Right sidebar with news posts -->
+        <aside class="news-sidebar right-sidebar">
+          <h2>Trending Now</h2>
+          <div id="rightNewsFeed" class="news-feed"></div>
+        </aside>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> CyberNews — For educational & research use</div>
+      <div class="socials">
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/news.js"></script>
+  <script src="assets/js/chatbot.js" defer></script>
+  <script src="assets/js/main.js"></script>
+  <!-- News modal -->
+  <div id="newsModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="newsModalClose" aria-label="Close">×</button>
+      <h3>More News</h3>
+      <div id="modalNewsList" class="modal-list"></div>
+      <div style="margin-top:12px;text-align:center;"><button id="modalLoadMore" class="btn ghost">Load more</button></div>
+    </div>
+  </div>
+  <!-- Article detail modal -->
+  <div id="articleModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="articleModalClose" aria-label="Close">×</button>
+      <h3 id="articleTitle">Article</h3>
+      <div id="articleMeta" class="muted" style="font-size:0.9rem;margin-bottom:12px;"></div>
+      <div id="articleBody" style="margin-top:12px;line-height:1.6;max-height:60vh;overflow-y:auto;"></div>
+      <div style="margin-top:14px;text-align:right;"><a id="articleOpenBtn" class="btn ghost" target="_blank" rel="noopener">Open original →</a></div>
+    </div>
+  </div>
+</body>
+</html>

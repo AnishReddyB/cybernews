@@ -1,0 +1,82 @@
+{
+  "name": "CyberNews - Threat Intelligence Portal",
+  "short_name": "CyberNews",
+  "description": "Real-time threat intelligence, CVEs, breach reports, and threat analysis for security professionals",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#05060b",
+  "background_color": "#05060b",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2305060b' width='192' height='192'/><circle cx='96' cy='96' r='60' fill='%2300e0ff' opacity='0.8'/><circle cx='96' cy='96' r='45' fill='none' stroke='%2300e0ff' stroke-width='3'/><circle cx='96' cy='96' r='30' fill='none' stroke='%237aff7a' stroke-width='2'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%2305060b' width='512' height='512'/><circle cx='256' cy='256' r='160' fill='%2300e0ff' opacity='0.8'/><circle cx='256' cy='256' r='120' fill='none' stroke='%2300e0ff' stroke-width='8'/><circle cx='256' cy='256' r='80' fill='none' stroke='%237aff7a' stroke-width='5'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["news", "productivity"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%2305060b' width='540' height='720'/><text x='270' y='360' font-size='48' fill='%2300e0ff' text-anchor='middle' dominant-baseline='middle'>CyberNews</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><rect fill='%2305060b' width='1280' height='720'/><text x='640' y='360' font-size='48' fill='%2300e0ff' text-anchor='middle' dominant-baseline='middle'>CyberNews - Threat Intelligence</text></svg>",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Threat Feed",
+      "short_name": "Feed",
+      "description": "View latest threats and news",
+      "url": "/threat-feed.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2300e0ff' width='192' height='192'/></svg>",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "CVE Search",
+      "short_name": "CVE",
+      "description": "Search vulnerabilities",
+      "url": "/cve.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%237aff7a' width='192' height='192'/></svg>",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "short_name": "Reports",
+      "description": "View threat reports",
+      "url": "/reports.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff3bd1' width='192' height='192'/></svg>",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}
